@@ -43,12 +43,11 @@ a { color: var(--navy-soft); }
   width: var(--sidebar-w);
   background: var(--navy);
   color: white;
-  padding: 80px 0 24px;
+  padding: 32px 0 24px;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
   z-index: 30;
-  transition: transform 0.3s ease;
 }
 
 .brand { padding: 0 28px 24px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
@@ -77,35 +76,10 @@ a { color: var(--navy-soft); }
   color: white;
 }
 
-/* ===== TOGGLE BUTTON ===== */
-.nav-toggle {
-  position: fixed;
-  top: 16px; left: 16px;
-  z-index: 40;
-  width: 44px; height: 44px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  background: var(--orange);
-  color: var(--navy);
-  border: 0;
-  border-radius: 10px;
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(20, 33, 61, 0.25);
-}
-.nav-toggle:hover { filter: brightness(1.08); }
-
-.backdrop { display: none; }
-
-/* Hidden state */
-.nav-hidden .sidebar { transform: translateX(-100%); }
-.nav-hidden main { margin-left: 0; }
-
 /* ===== MAIN ===== */
 main {
   margin-left: var(--sidebar-w);
-  padding: 72px 56px 0;
-  transition: margin-left 0.3s ease;
+  padding: 40px 56px 0;
 }
 
 section {
@@ -219,23 +193,28 @@ footer {
 footer p { margin-bottom: 4px; }
 
 /* ===== RESPONSIVE ===== */
+/* The sidebar always stays on the left; it just gets narrower on smaller screens. */
 @media (max-width: 900px) {
-  main { margin-left: 0; padding: 72px 20px 0; }
-
-  /* Sidebar slides over the content on small screens */
-  .sidebar { box-shadow: 0 0 40px rgba(0, 0, 0, 0.35); }
-  html:not(.nav-hidden) .backdrop {
-    display: block;
-    position: fixed; inset: 0;
-    background: rgba(10, 16, 30, 0.5);
-    z-index: 20;
-  }
-
+  :root { --sidebar-w: 210px; }
+  main { padding: 32px 28px 0; }
+  .brand { padding: 0 20px 20px; }
+  .brand strong { font-size: 18px; }
   .hero { grid-template-columns: 1fr; gap: 24px; }
   .facts li { grid-template-columns: 1fr; gap: 0; }
 }
 
+@media (max-width: 600px) {
+  :root { --sidebar-w: 150px; }
+  main { padding: 24px 16px 0; }
+  .sidebar { padding-top: 20px; }
+  .brand { padding: 0 14px 16px; }
+  .brand strong { font-size: 16px; }
+  .brand span { font-size: 12px; }
+  .sidebar nav { padding: 12px 6px; }
+  .sidebar a { padding: 10px 12px; font-size: 14px; }
+  h2 { font-size: 24px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .sidebar, main { transition: none; }
 }

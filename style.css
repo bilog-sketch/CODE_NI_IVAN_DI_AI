@@ -89,7 +89,6 @@ section {
   scroll-margin-top: 16px;
 }
 
-section h2 { padding-left: 14px; border-left: 5px solid var(--orange); }
 
 /* ===== HOME ===== */
 .hero {
@@ -104,7 +103,7 @@ section h2 { padding-left: 14px; border-left: 5px solid var(--orange); }
   object-fit: cover;
   border-radius: 24px;
   border: 4px solid var(--navy);
-  box-shadow: 8px 8px 0 var(--orange);
+  
 }
 
 .button {
@@ -140,8 +139,16 @@ section h2 { padding-left: 14px; border-left: 5px solid var(--orange); }
 .facts b { color: var(--navy); }
 
 /* ===== SKILLS ===== */
-.chips, .plain { list-style: none; margin: 0; padding: 0; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips, .plain { list-style: none; 
+  margin: 0; 
+  padding: 0; }
+
+.chips { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 8px; 
+}
+
 .chips li {
   padding: 7px 16px;
   background: var(--navy);
@@ -149,7 +156,7 @@ section h2 { padding-left: 14px; border-left: 5px solid var(--orange); }
   border-radius: 999px;
   font-size: 15px;
 }
-.plain li { padding: 8px 0 8px 18px; border-left: 3px solid var(--orange); margin-bottom: 8px; }
+
 
 /* ===== PORTFOLIO ===== */
 .box-container {
@@ -167,13 +174,14 @@ section h2 { padding-left: 14px; border-left: 5px solid var(--orange); }
 .box img { display: block; width: 100%; height: 160px; object-fit: cover; }
 .box-body { padding: 18px 20px 22px; }
 .box-body h3 { margin-top: 0; }
-.link { font-weight: 600; color: var(--navy); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
 
 /* ===== GALLERY ===== */
 .gallery {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 12px;
+  
 }
 .gallery img {
   width: 100%;
@@ -181,6 +189,7 @@ section h2 { padding-left: 14px; border-left: 5px solid var(--orange); }
   object-fit: cover;
   border-radius: 10px;
   display: block;
+  border: 1px solid var(--line);
 }
 
 /* ===== FOOTER ===== */
